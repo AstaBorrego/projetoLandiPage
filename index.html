@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asta Tecnologia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden; /* Evita barra de rolagem durante a animação do título */
+        }
+
+        /* Header */
+        header {
+            background-color: #ffffff;
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        /* Container do título para controlar o fluxo das letras */
+        header h1 {
+            font-size: 2.5rem;
+            color: #0f172a;
+            font-weight: 700;
+            letter-spacing: -1px;
+            display: inline-flex;
+            justify-content: center;
+            gap: 2px;
+        }
+
+        /* Estilização de cada letra individual */
+        header h1 span {
+            display: inline-block;
+            transform: translateX(100vw); /* Começa fora da tela (direita) */
+            opacity: 0;
+            animation: moveLetter 5.5s ease-in-out infinite both;
+        }
+
+        /* Espaço explícito para manter a separação das palavras */
+        header h1 span.space {
+            width: 12px;
+        }
+
+        /* Linha do tempo da animação do título */
+        @keyframes moveLetter {
+            0% {
+                transform: translateX(100vw);
+                opacity: 0;
+            }
+            15% {
+                transform: translateX(-10px) translateY(-15px); /* Efeito de onda ao chegar */
+                opacity: 1;
+            }
+            20%, 75% {
+                transform: translateX(0) translateY(0); /* Parado no centro por ~3s */
+                opacity: 1;
+            }
+            90%, 100% {
+                transform: translateX(100vw); /* Sai pela direita */
+                opacity: 0;
+            }
+        }
+
+        header p {
+            color: #64748b;
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 800px;
+            margin: 60px auto 30px auto;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h2 {
+            font-size: 2rem;
+            color: #1e293b;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #475569;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #2563eb;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #1d4ed8;
+        }
+
+        /* --- SEÇÃO DO SLIDER --- */
+        .slider-container {
+            max-width: 800px;
+            height: 400px;
+            margin: 0 auto 60px auto;
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .slider-wrapper {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Garante que a imagem preencha o espaço sem distorcer */
+        }
+        /* ----------------------- */
+
+        /* Features Section */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            color: #0f172a;
+        }
+
+        .card p {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 80px;
+            font-size: 0.9rem;
+        }
+
+        /* Container das Redes Sociais */
+        .social-media {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .social-icon {
+            color: #94a3b8;
+            font-size: 1.8rem;
+            text-decoration: none;
+            display: inline-block;
+            transition: color 0.3s;
+        }
+
+        /* Cores de hover personalizadas para cada rede */
+        .social-icon.facebook:hover { color: #1877f2; }
+        .social-icon.instagram:hover { color: #e1306c; }
+        .social-icon.linkedin:hover { color: #0077b5; }
+
+        /* Aplica a animação de onda em cascata ao passar o mouse no container */
+        .social-media:hover .social-icon {
+            animation: waveEffect 0.6s ease-in-out;
+        }
+
+        /* Delays diferentes para criar o efeito de onda */
+        .social-media .social-icon:nth-child(1) { animation-delay: 0s; }
+        .social-media .social-icon:nth-child(2) { animation-delay: 0.15s; }
+        .social-media .social-icon:nth-child(3) { animation-delay: 0.3s; }
+
+        /* Animação que faz o ícone subir e descer */
+        @keyframes waveEffect {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+
+    <header>
+        <h1 id="animated-title">Asta Tecnologia</h1>
+        <p>Inovação e inteligência para o seu negócio</p>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2>Transforme suas ideias em soluções digitais</h2>
+            <p>Criamos sistemas inteligentes, automações eficientes e infraestrutura robusta para acelerar o crescimento da sua empresa no mercado moderno.</p>
+            <a href="#" class="btn">Fale com um Especialista</a>
+        </section>
+
+        <section class="slider-container" id="slider">
+            <div class="slider-wrapper" id="slider-wrapper">
+                <div class="slide"><img src="./imagem/img1.jpg" alt="Slide 1"></div>
+                <div class="slide"><img src="./imagem/img2.jpg" alt="Slide 2"></div>
+                <div class="slide"><img src="./imagem/img3.jpg" alt="Slide 3"></div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="card">
+                <h3>Desenvolvimento</h3>
+                <p>Sistemas personalizados e aplicativos sob medida para a sua operação.</p>
+            </div>
+            <div class="card">
+                <h3>Cloud & Infra</h3>
+                <p>Soluções em nuvem seguras e escaláveis para proteger seus dados.</p>
+            </div>
+            <div class="card">
+                <h3>Consultoria</h3>
+                <p>Análise estratégica para otimizar processos e reduzir custos com tecnologia.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="social-media">
+            <a href="#" class="social-icon facebook" title="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="#" class="social-icon instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon linkedin" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+        <p>&copy; 2026 Asta Tecnologia. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        const title = document.getElementById('animated-title');
+        const text = title.textContent;
+        title.innerHTML = ''; 
+
+        text.split('').forEach((char, index) => {
+            const span = document.createElement('span');
+            
+            if (char === ' ') {
+                span.classList.add('space');
+            } else {
+                span.textContent = char;
+            }
+            
+            span.style.animationDelay = `${index * 0.08}s`;
+            title.appendChild(span);
+        });
+    </script>
+
+    <script>
+        const slider = document.getElementById('slider');
+        const wrapper = document.getElementById('slider-wrapper');
+        const slides = document.querySelectorAll('.slide');
+        
+        let currentIndex = 0;
+        let slideInterval;
+
+        // Função que move o wrapper para exibir o slide atual
+        function showSlide(index) {
+            wrapper.style.transform = `translateX(-${index * 100}%)`;
+        }
+
+        // Avança o índice do slide (volta para o zero se chegar no fim)
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % slides.length;
+            showSlide(currentIndex);
+        }
+
+        // Inicia o loop de transição (2000 milissegundos = 2 segundos)
+        function startSlider() {
+            slideInterval = setInterval(nextSlide, 2000);
+        }
+
+        // Para o loop de transição
+        function stopSlider() {
+            clearInterval(slideInterval);
+        }
+
+        // Ouvintes de evento do Mouse
+        slider.addEventListener('mouseenter', stopSlider); // Pausa ao passar o mouse
+        slider.addEventListener('mouseleave', startSlider); // Retoma ao tirar o mouse
+
+        // Inicializa o slider assim que a página carrega
+        startSlider();
+    </script>
+
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+</body>
+</html>
